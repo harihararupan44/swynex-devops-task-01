@@ -1,4 +1,4 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,,,,
-T02,Missing or empty input,,,,
-T03,Constraint violation,,,,
+T01,Normal input,"Validation succeeds with 24 records","SUCCESS: Data validation completed; Total records: 24",PASS,"Command: python validate.py"
+T02,Missing or empty input,"Reject empty input with exit code 1","ERROR: Input file is empty; Exit code: 1",PASS,"Command: python validate.py tests/empty-input.csv"
+T03,Constraint violation,"Reject negative duration with exit code 1","ERROR: Negative duration at line 2; Exit code: 1",PASS,"Command: python validate.py tests/invalid-duration.csv"

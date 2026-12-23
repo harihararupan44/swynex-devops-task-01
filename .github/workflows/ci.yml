@@ -1,0 +1,44 @@
+
+name: Data Validation CI
+
+on:
+  push:
+    branches:
+      - feature/validation-workflow
+      - develop
+      - main
+
+  pull_request:
+    branches:
+      - develop
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run normal input validation
+        run: python validate.py
+
+      - name: Test empty input rejection
+        run: |
+          if python validate.py tests/empty-input.csv; then
+            echo "ERROR: Empty input was accepted"
+            exit 1
+          fi
+
+      - name: Test negative duration rejection
+        run: |
+          if python validate.py tests/invalid-duration.csv; then
+            echo "ERROR: Negative duration was accepted"
+            exit 1
+          fi
